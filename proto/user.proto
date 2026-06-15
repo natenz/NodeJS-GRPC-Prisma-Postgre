@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc GetUser (GetUserRequest) returns (UserResponse);
+  rpc GetAllUsers (GetAllUsersRequest) returns (UserListResponse);
+  rpc UpdateUser (UpdateUserRequest) returns (UserResponse);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserResponse);
+  rpc GetUserWithProducts (GetUserRequest) returns (UserWithProductsResponse);
+}
+
+// Request Messages
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message GetUserRequest {
+  int32 id = 1;
+}
+
+message GetAllUsersRequest {}
+
+message UpdateUserRequest {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message DeleteUserRequest {
+  int32 id = 1;
+}
+
+// Response Messages
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}
+
+message Product {
+  int32 id = 1;
+  string name = 2;
+  double price = 3;
+  int32 stock = 4;
+}
+
+message UserWithProducts {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  repeated Product products = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message UserResponse {
+  bool success = 1;
+  string message = 2;
+  User data = 3;
+}
+
+message UserListResponse {
+  bool success = 1;
+  string message = 2;
+  repeated User data = 3;
+}
+
+message UserWithProductsResponse {
+  bool success = 1;
+  string message = 2;
+  UserWithProducts data = 3;
+}
+
+message DeleteUserResponse {
+  bool success = 1;
+  string message = 2;
+}

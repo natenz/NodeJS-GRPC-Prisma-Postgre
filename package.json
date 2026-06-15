@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-grpc",
+  "version": "1.0.0",
+  "description": "gRPC Backend dengan Clean Architecture - Node.js + PostgreSQL",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:generate": "npx prisma generate",
+    "db:studio": "npx prisma studio",
+    "client": "node src/client.js",
+    "client:auth": "node src/client-auth.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.0",
+    "@prisma/client": "^5.0.0",
+    "bcryptjs": "^3.0.3",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0",
+    "prisma": "^5.0.0"
+  }
+}

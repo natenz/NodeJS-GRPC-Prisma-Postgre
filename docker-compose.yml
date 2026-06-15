@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: grpc-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: natz098
+      POSTGRES_DB: grpc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  grpc-server:
+    build: .
+    container_name: grpc-server
+    environment:
+      DATABASE_URL: postgresql://postgres:natz098@postgres:5432/grpc_db?schema=public
+      GRPC_PORT: 50051
+    ports:
+      - "50051:50051"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
