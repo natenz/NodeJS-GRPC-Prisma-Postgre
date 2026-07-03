@@ -25,3 +25,12 @@ Thumbs.db
 
 # Claude
 .claude/
+
+# Test Coverage
+coverage/
+**/coverage/
+.nyc_output/
+
+# SonarQube
+.scannerwork/
+
